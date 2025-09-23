@@ -1,0 +1,6 @@
+<div>
+  <p><%= message.text %></p>
+  <p>
+    By <%= message.user %> at <%= message.added.getHours() %>:<%= String(message.added.getMinutes()).padStart(2, '0') %>
+  </p>
+</div>

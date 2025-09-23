@@ -1,5 +1,11 @@
 <html>
   <body>
-    <%= message %>
+    <h1>
+      <%= title %>
+    </h1>
+    <h3>Messages:</h3>
+    <% messages.forEach(message => { %>
+      <%- include("new_message", { message: message }) %>
+    <% }) %>
   </body>
 </html>

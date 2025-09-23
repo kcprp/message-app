@@ -6,10 +6,24 @@ const app = express()
 app.set('views', path.join(__dirname, 'views'))
 app.set('view engine', 'ejs')
 
-const message = "Welcome to my app!"
+const title = "Mini Messageboard"
+
+const messages = [
+  {
+    text: "Hi there!",
+    user: "Amando",
+    added: new Date()
+  },
+  {
+    text: "Hello World!",
+    user: "Charles",
+    added: new Date()
+  }
+];
+
 
 app.get('/', (req, res) => {
-  res.render('index', { message: message })
+  res.render('index', { title: title, messages: messages })
 })
 
 const PORT = 3001
