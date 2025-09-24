@@ -2,7 +2,7 @@ const path = require('node:path')
 const express = require('express')
 
 const app = express()
-
+app.use(express.urlencoded({ extended: true }));
 app.set('views', path.join(__dirname, 'views'))
 app.set('view engine', 'ejs')
 
@@ -24,6 +24,16 @@ const messages = [
 
 app.get('/', (req, res) => {
   res.render('index', { title: title, messages: messages })
+})
+
+app.get('/new', (req, res) => {
+  res.render('form')
+})
+
+app.post('/new', (req, res) => {
+  const { name, message } = req.body
+  messages.push({ text: message, user: name, added: new Date() })
+  res.redirect('/');
 })
 
 const PORT = 3001
