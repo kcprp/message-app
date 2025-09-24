@@ -1,12 +1,52 @@
 <html>
+  <head>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 20px;
+      }
+      .message {
+        border: 2px solid #ccc;
+        border-radius: 8px;
+        padding: 15px;
+        margin: 10px 0;
+        background-color: #f9f9f9;
+      }
+      .message p {
+        margin: 5px 0;
+      }
+      .message-text {
+        font-weight: bold;
+        color: #333;
+      }
+      .message-info {
+        font-size: 0.9em;
+        color: #666;
+        font-style: italic;
+      }
+      .open-button {
+        background-color: #007bff;
+        color: white;
+        padding: 8px 16px;
+        text-decoration: none;
+        border-radius: 4px;
+        font-size: 0.9em;
+        display: inline-block;
+        margin-top: 10px;
+      }
+      .open-button:hover {
+        background-color: #0056b3;
+      }
+    </style>
+  </head>
   <body>
     <h1>
       <%= title %>
     </h1>
     <a href="/new">Add new message</a>
     <h3>Messages:</h3>
-    <% messages.forEach(message => { %>
-      <%- include("new_message", { message: message }) %>
+    <% messages.forEach((message, index) => { %>
+      <%- include("new_message", { message: message, index: index }) %>
     <% }) %>
   </body>
 </html>

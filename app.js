@@ -36,6 +36,16 @@ app.post('/new', (req, res) => {
   res.redirect('/');
 })
 
+app.get('/message/:id', (req, res) => {
+  const messageIndex = parseInt(req.params.id)
+  const message = messages[messageIndex]
+  if (message) {
+    res.render('details', { message: message })
+  } else {
+    res.status(404).send('Message not found')
+  }
+})
+
 const PORT = 3001
 
 app.listen(PORT, () => {
