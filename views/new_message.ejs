@@ -1,7 +1,7 @@
 <div class="message">
-  <p class="message-text"><%= message.text %></p>
+  <p class="message-text"><%= message.message %></p>
   <p class="message-info">
-    By <%= message.user %> at <%= message.added.getHours() %>:<%= String(message.added.getMinutes()).padStart(2, '0') %>
+    By <%= message.username %> at <%= message.time %>
   </p>
-  <a href="/message/<%= index %>" class="open-button">Open</a>
+  <a href="/message/<%= message.id %>" class="open-button">Open</a>
 </div>

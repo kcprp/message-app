@@ -11,9 +11,9 @@ CREATE TABLE IF NOT EXISTS messages (
 );
 
 INSERT INTO messages (message, username, time) VALUES
-  ('Hello, world!', 'Bryan', '2024-06-01 10:30:00'),
-  ('How is everyone?', 'Odin', '2024-06-01 11:15:00'),
-  ('This is a test message.', 'Damon', '2024-06-02 09:45:00');
+  ('Hello, world!', 'Bryan', '2024-06-01T10:30:00.000Z'),
+  ('How is everyone?', 'Odin', '2024-06-01T11:15:00.000Z'),
+  ('This is a test message.', 'Damon', '2024-06-02T09:45:00.000Z');
 `;
 
 async function main() {
